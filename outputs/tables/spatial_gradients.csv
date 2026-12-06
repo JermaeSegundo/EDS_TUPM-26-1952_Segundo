@@ -1,0 +1,7 @@
+Difference,Unit,Mean,Median,Std Dev,n
+Temperature Front - Middle,°C,0.9132943312,0.0,2.305513341,24785
+Temperature Middle - Back,°C,0.2508775469,1.0,1.9606980406,24785
+Temperature Front - Back,°C,1.1641718782,1.0,1.507526103,24785
+Humidity Front - Middle,%,8.2731894291,4.0,14.6490624423,24785
+Humidity Middle - Back,%,-8.0766996167,-5.0,13.8954862517,24785
+Humidity Front - Back,%,0.1964898124,0.0,8.2675539879,24785

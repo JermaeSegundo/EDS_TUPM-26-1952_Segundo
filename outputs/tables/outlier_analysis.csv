@@ -1,0 +1,7 @@
+Variable,Unit,Q1,Q3,IQR,Lower Fence,Upper Fence,Below,Above,Flagged,Flagged %
+Temperature Front,°C,19.0,26.0,7.0,8.5,36.5,0,544,544,2.194875933
+Temperature Middle,°C,18.0,26.0,8.0,6.0,38.0,0,142,142,0.5729271737
+Temperature Back,°C,18.0,26.0,8.0,6.0,38.0,0,28,28,0.1129715554
+Humidity Front,%,58.0,98.0,40.0,-2.0,158.0,0,0,0,0.0
+Humidity Middle,%,50.0,94.0,44.0,-16.0,160.0,0,0,0,0.0
+Humidity Back,%,58.0,99.0,41.0,-3.5,160.5,0,0,0,0.0

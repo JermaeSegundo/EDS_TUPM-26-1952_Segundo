@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<h1>About and methodology</h1>
+<p class="muted">{{ project.topic_id }} &mdash; {{ project.topic_name }} ({{ project.pillar }})</p>
+
+<section class="section"><h2>Purpose and dataset</h2>
+  <div class="card"><p>{{ project.problem }}</p>
+  <p class="small muted" style="margin:0">Dataset: {{ project.dataset_name }} &middot; {{ project.dataset_provider }} &middot; {{ project.dataset_url }} &middot; License: {{ project.dataset_license }}</p></div></section>
+
+<section class="section"><h2>Processing stages</h2>
+  <div class="tablewrap"><table class="data"><thead><tr><th>Stage</th><th style="text-align:left">What happens</th></tr></thead><tbody>
+    <tr><td>1 Load</td><td style="white-space:normal;text-align:left">Read the CSV and verify that every required column exists.</td></tr>
+    <tr><td>2 Standardize</td><td style="white-space:normal;text-align:left">Convert sensor columns to numbers (failures are counted), normalise group labels, inspect dates without rewriting them.</td></tr>
+    <tr><td>3 Filter</td><td style="white-space:normal;text-align:left">Apply the approved unique filter: <em>{{ filter_rule.label }}</em></td></tr>
+    <tr><td>4 Clean</td><td style="white-space:normal;text-align:left">Remove exact duplicates, rows with missing values and physically impossible values; flag zero readings and statistical outliers.</td></tr>
+    <tr><td>5 Analyze</td><td style="white-space:normal;text-align:left">NumPy statistics, IQR outlier flags, correlations, rolling volatility, group comparison.</td></tr>
+    <tr><td>6 Visualize</td><td style="white-space:normal;text-align:left">Three static graphs and two playable HTML animations from the same cleaned data.</td></tr>
+    <tr><td>7 Present</td><td style="white-space:normal;text-align:left">Protected Flask views render the results; outputs are served only to signed-in users.</td></tr>
+    <tr><td>8 Export</td><td style="white-space:normal;text-align:left">Save the cleaned data, tables, graphs and animations to <code>data/</code> and <code>outputs/</code>.</td></tr>
+  </tbody></table></div></section>
+
+<section class="section"><h2>Calculation conventions</h2>
+  <div class="card"><ul class="clean" style="margin:0">
+    <li><strong>Variance and standard deviation</strong> are <em>sample</em> statistics (NumPy <code>ddof = 1</code>). Variance is in squared units; SD is in the original unit.</li>
+    <li><strong>Skewness</strong> is the adjusted Fisher-Pearson coefficient G1, computed with NumPy.</li>
+    <li><strong>Outliers</strong> use the 1.5 &times; IQR rule with linearly interpolated quartiles. They are flagged, not removed.</li>
+    <li><strong>Correlation</strong> is Pearson r (linear association), with Spearman rho as a rank-based check. It is left undefined when a variable is constant.</li>
+    <li><strong>Rolling volatility</strong> is the sample SD over a sliding window of {{ results.meta.rolling_window if results else 30 }} consecutive observations.</li>
+    <li>Missing or failed values are never replaced by zero.</li>
+  </ul></div></section>
+
+<section class="section"><h2>Application features</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Retained from Activity 10</h3><p class="small">Flask structure, Jinja templates and shared layout, SQLAlchemy user model, Flask-WTF forms, Flask-Login sessions, password hashing, protected-page pattern.</p></div>
+    <div class="card"><h3>New for the project</h3><p class="small">Animated Sign In / Sign Up / Sign Out pages, research pipeline module, dashboard with a Run Analysis action, dataset view, protected output routes, readable error handling.</p></div>
+    <div class="card"><h3>Security</h3><p class="small">Hashed passwords, CSRF tokens on every form, POST-only sign-out, secret key kept outside the code, no-store caching of protected pages.</p></div>
+  </div></section>
+
+<section class="section"><h2>Limitations</h2>
+  <div class="card"><ul class="clean" style="margin:0">
+    <li>Results describe one greenhouse and the period covered by the dataset; they are not general claims about other structures or crops.</li>
+    <li>Calendar dates in the source file are not used for ordering because some years are implausible. Observations are indexed by row order, so volatility measures assume consecutive rows are consecutive readings.</li>
+    <li>Correlation and group differences show association, not cause. Cooling-system states were not assigned at random.</li>
+    <li>Consecutive readings are autocorrelated, so no significance testing is reported.</li>
+    <li>Statistical outliers are not automatically sensor faults; flagged readings were kept.</li>
+    <li>The analysis is descriptive. No predictive model is trained.</li>
+  </ul></div></section>
+
+<section class="section"><h2>Relationship to the research paper</h2>
+  <div class="card"><p style="margin:0">The tables, graphs and animation frames shown in the dashboard are generated by the same pipeline run that supplies the numbers in the IEEE paper, so the two always use the same filtered subset and definitions.</p></div></section>
+{% endblock %}

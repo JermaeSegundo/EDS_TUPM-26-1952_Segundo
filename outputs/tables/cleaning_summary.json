@@ -1,0 +1,130 @@
+{
+  "standardize": {
+    "numeric_conversion_failures": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0
+    },
+    "date_parse_failures": 0,
+    "raw_year_counts": {
+      "1930": 1128,
+      "1931": 1087,
+      "2001": 1700,
+      "2002": 1713,
+      "2003": 1674,
+      "2004": 1705,
+      "2005": 1559,
+      "2006": 1452,
+      "2007": 1631,
+      "2008": 1722,
+      "2009": 1721,
+      "2010": 1715,
+      "2011": 1659,
+      "2012": 1455,
+      "2013": 1582,
+      "2014": 1434,
+      "2015": 1436,
+      "2016": 1438,
+      "2017": 1435,
+      "2018": 1428,
+      "2019": 1422,
+      "2020": 1426,
+      "2021": 1425,
+      "2022": 1418,
+      "2023": 1413,
+      "2024": 1308,
+      "2025": 1406,
+      "2026": 1404,
+      "2027": 1394,
+      "2028": 1414,
+      "2029": 1128
+    },
+    "date_decoded": true,
+    "time_axis_note": "The raw Date column stores the day of the month where the year should be (for example 1931/12/22 means 31 December 2022), so the raw 'years' are not real years. The dates were decoded as day / month / year and checked: 31 Dec 2022 to 14 Jun 2023 (166 days), 99.2% of steps between consecutive rows are 4 to 6 minutes. Statistics still use row order, which this check shows is time order.",
+    "date_layout": "day/month/year stored in a year/month/day-looking field",
+    "period_start": "31 Dec 2022",
+    "period_end": "14 Jun 2023",
+    "span_days": 166,
+    "median_step_seconds": 301.0,
+    "steps_5min_pct": 99.2,
+    "gaps_over_15min": 50,
+    "largest_gap_hours": 31.7
+  },
+  "filter": {
+    "label": "Period filter: 1 February to 30 April 2023 (all hours, both fan / wet-wall states)",
+    "conditions_applied": [
+      "date from 2023-02-01",
+      "date before 2023-05-01"
+    ],
+    "stage": "Stage 3, after Standardize and before Clean",
+    "rows_before": 45832,
+    "rows_after": 24979
+  },
+  "cleaning": {
+    "rows_entering_clean": 24979,
+    "duplicate_rows_removed": 0,
+    "missing_values_by_column": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0,
+      "Fan/Wet Wall State": 0
+    },
+    "rows_removed_for_missing_values": 0,
+    "out_of_range_values_by_column": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0
+    },
+    "rows_removed_out_of_range": 0,
+    "zero_readings_by_column": {
+      "Temperature Front": 143,
+      "Temperature Middle": 49,
+      "Temperature Back": 49,
+      "Humidity Front": 143,
+      "Humidity Middle": 100,
+      "Humidity Back": 49
+    },
+    "rows_with_any_zero_reading": 194,
+    "zero_rows_excluded": true,
+    "rows_removed_zero_readings": 194,
+    "final_rows": 24785,
+    "row_flow": [
+      {
+        "stage": "Rows entering Clean",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing exact duplicates",
+        "rows": 24979
+      },
+      {
+        "stage": "After dropping rows with missing values",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing values outside physical limits",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing rows with zero readings",
+        "rows": 24785
+      }
+    ],
+    "rules": [
+      "Exact duplicate rows removed.",
+      "Rows with a missing sensor value or group label dropped (no imputation).",
+      "Temperature outside -50.0 to 70.0 \u00b0C or humidity outside 0.0 to 100.0 % removed as impossible.",
+      "Rows with a zero reading in any sensor column are removed as sensor dropouts (a 0 degC or 0 % reading sits next to normal values and is not physical here).",
+      "Statistical outliers (IQR rule) are flagged and kept."
+    ]
+  }
+}

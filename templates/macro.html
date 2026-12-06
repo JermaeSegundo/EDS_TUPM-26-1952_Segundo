@@ -1,0 +1,14 @@
+{% macro field(f, autocomplete='off') %}
+{{ f.label }}
+{{ f(class_='input', autocomplete=autocomplete) }} {% if f.type == 'PasswordField' %}Show{% endif %}
+{% for e in f.errors %}
+{{ e }}
+
+{% endfor %}
+{% endmacro %} {# rows: list of dicts; cols: list of (key, label[, digits]) #} {% macro table(rows, cols, caption=None) %}
+{% if caption %}{% endif %} {% for c in cols %}{% endfor %} {% for r in rows %} {% for c in cols %}{% endfor %} {% endfor %}
+{{ caption }}
+{{ c[1] }}
+{{ r[c[0]]|num(c[2] if c|length > 2 else 2) }}
+{% endmacro %} {% macro backdrop() %}
+{% for i in range(12) %}{% endfor %}

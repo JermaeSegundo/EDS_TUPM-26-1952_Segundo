@@ -1,0 +1,959 @@
+{
+  "meta": {
+    "topic_id": "AGR-04",
+    "title": "Micro-Climate Volatility in a Tunnel Greenhouse: Temperature and Humidity Variability Across Sensor Locations and Fan/Wet-Wall States",
+    "run_at": "2026-12-07T03:33:32",
+    "source_file": "Full Data Set.csv",
+    "source_sha256": "e4051527575af636c0e9be940ec6f8b084ed31743d1441371d69647455c4191a",
+    "source_rows": 45832,
+    "analysed_rows": 24785,
+    "stage_seconds": {
+      "1 Load": 0.038,
+      "2 Standardize": 0.367,
+      "3 Filter": 0.014,
+      "4 Clean": 0.063,
+      "5 Analyze": 0.166,
+      "6 Visualize": 37.114,
+      "8 Export": 0.091,
+      "Total": 37.89
+    },
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "ddof": 1,
+    "rolling_window": 30,
+    "skewness_definition": "adjusted Fisher-Pearson sample skewness (G1)",
+    "correlation_method": "Pearson r (linear) with Spearman rho (rank) as a robustness check"
+  },
+  "standardize": {
+    "numeric_conversion_failures": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0
+    },
+    "date_parse_failures": 0,
+    "raw_year_counts": {
+      "1930": 1128,
+      "1931": 1087,
+      "2001": 1700,
+      "2002": 1713,
+      "2003": 1674,
+      "2004": 1705,
+      "2005": 1559,
+      "2006": 1452,
+      "2007": 1631,
+      "2008": 1722,
+      "2009": 1721,
+      "2010": 1715,
+      "2011": 1659,
+      "2012": 1455,
+      "2013": 1582,
+      "2014": 1434,
+      "2015": 1436,
+      "2016": 1438,
+      "2017": 1435,
+      "2018": 1428,
+      "2019": 1422,
+      "2020": 1426,
+      "2021": 1425,
+      "2022": 1418,
+      "2023": 1413,
+      "2024": 1308,
+      "2025": 1406,
+      "2026": 1404,
+      "2027": 1394,
+      "2028": 1414,
+      "2029": 1128
+    },
+    "date_decoded": true,
+    "time_axis_note": "The raw Date column stores the day of the month where the year should be (for example 1931/12/22 means 31 December 2022), so the raw 'years' are not real years. The dates were decoded as day / month / year and checked: 31 Dec 2022 to 14 Jun 2023 (166 days), 99.2% of steps between consecutive rows are 4 to 6 minutes. Statistics still use row order, which this check shows is time order.",
+    "date_layout": "day/month/year stored in a year/month/day-looking field",
+    "period_start": "31 Dec 2022",
+    "period_end": "14 Jun 2023",
+    "span_days": 166,
+    "median_step_seconds": 301.0,
+    "steps_5min_pct": 99.2,
+    "gaps_over_15min": 50,
+    "largest_gap_hours": 31.7
+  },
+  "filter": {
+    "label": "Period filter: 1 February to 30 April 2023 (all hours, both fan / wet-wall states)",
+    "conditions_applied": [
+      "date from 2023-02-01",
+      "date before 2023-05-01"
+    ],
+    "stage": "Stage 3, after Standardize and before Clean",
+    "rows_before": 45832,
+    "rows_after": 24979
+  },
+  "cleaning": {
+    "rows_entering_clean": 24979,
+    "duplicate_rows_removed": 0,
+    "missing_values_by_column": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0,
+      "Fan/Wet Wall State": 0
+    },
+    "rows_removed_for_missing_values": 0,
+    "out_of_range_values_by_column": {
+      "Temperature Front": 0,
+      "Temperature Middle": 0,
+      "Temperature Back": 0,
+      "Humidity Front": 0,
+      "Humidity Middle": 0,
+      "Humidity Back": 0
+    },
+    "rows_removed_out_of_range": 0,
+    "zero_readings_by_column": {
+      "Temperature Front": 143,
+      "Temperature Middle": 49,
+      "Temperature Back": 49,
+      "Humidity Front": 143,
+      "Humidity Middle": 100,
+      "Humidity Back": 49
+    },
+    "rows_with_any_zero_reading": 194,
+    "zero_rows_excluded": true,
+    "rows_removed_zero_readings": 194,
+    "final_rows": 24785,
+    "row_flow": [
+      {
+        "stage": "Rows entering Clean",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing exact duplicates",
+        "rows": 24979
+      },
+      {
+        "stage": "After dropping rows with missing values",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing values outside physical limits",
+        "rows": 24979
+      },
+      {
+        "stage": "After removing rows with zero readings",
+        "rows": 24785
+      }
+    ],
+    "rules": [
+      "Exact duplicate rows removed.",
+      "Rows with a missing sensor value or group label dropped (no imputation).",
+      "Temperature outside -50.0 to 70.0 \u00b0C or humidity outside 0.0 to 100.0 % removed as impossible.",
+      "Rows with a zero reading in any sensor column are removed as sensor dropouts (a 0 degC or 0 % reading sits next to normal values and is not physical here).",
+      "Statistical outliers (IQR rule) are flagged and kept."
+    ]
+  },
+  "tables": {
+    "descriptive_statistics": [
+      {
+        "Variable": "Temperature Front",
+        "Unit": "\u00b0C",
+        "Count": 24785,
+        "Mean": 23.1354044785,
+        "Median": 22.0,
+        "Std Dev": 5.6853687331,
+        "Variance": 32.3234176311,
+        "Min": 11.0,
+        "Max": 50.0,
+        "Range": 39.0,
+        "IQR": 7.0,
+        "Skewness": 0.7920486711
+      },
+      {
+        "Variable": "Temperature Middle",
+        "Unit": "\u00b0C",
+        "Count": 24785,
+        "Mean": 22.2221101473,
+        "Median": 21.0,
+        "Std Dev": 6.450806683,
+        "Variance": 41.6129068608,
+        "Min": 9.0,
+        "Max": 50.0,
+        "Range": 41.0,
+        "IQR": 8.0,
+        "Skewness": 0.4902740946
+      },
+      {
+        "Variable": "Temperature Back",
+        "Unit": "\u00b0C",
+        "Count": 24785,
+        "Mean": 21.9712326004,
+        "Median": 21.0,
+        "Std Dev": 5.4091866214,
+        "Variance": 29.2592999049,
+        "Min": 10.0,
+        "Max": 48.0,
+        "Range": 38.0,
+        "IQR": 8.0,
+        "Skewness": 0.5544954658
+      },
+      {
+        "Variable": "Humidity Front",
+        "Unit": "%",
+        "Count": 24785,
+        "Mean": 79.2806536211,
+        "Median": 93.0,
+        "Std Dev": 22.9274526098,
+        "Variance": 525.6680831751,
+        "Min": 26.0,
+        "Max": 100.0,
+        "Range": 74.0,
+        "IQR": 40.0,
+        "Skewness": -0.733277269
+      },
+      {
+        "Variable": "Humidity Middle",
+        "Unit": "%",
+        "Count": 24785,
+        "Mean": 71.0074641921,
+        "Median": 76.0,
+        "Std Dev": 24.4180835157,
+        "Variance": 596.2428025793,
+        "Min": 1.0,
+        "Max": 100.0,
+        "Range": 99.0,
+        "IQR": 44.0,
+        "Skewness": -0.4943466684
+      },
+      {
+        "Variable": "Humidity Back",
+        "Unit": "%",
+        "Count": 24785,
+        "Mean": 79.0841638088,
+        "Median": 91.0,
+        "Std Dev": 22.388463986,
+        "Variance": 501.2433196536,
+        "Min": 22.0,
+        "Max": 100.0,
+        "Range": 78.0,
+        "IQR": 41.0,
+        "Skewness": -0.6644681685
+      }
+    ],
+    "outlier_analysis": [
+      {
+        "Variable": "Temperature Front",
+        "Unit": "\u00b0C",
+        "Q1": 19.0,
+        "Q3": 26.0,
+        "IQR": 7.0,
+        "Lower Fence": 8.5,
+        "Upper Fence": 36.5,
+        "Below": 0,
+        "Above": 544,
+        "Flagged": 544,
+        "Flagged %": 2.194875933
+      },
+      {
+        "Variable": "Temperature Middle",
+        "Unit": "\u00b0C",
+        "Q1": 18.0,
+        "Q3": 26.0,
+        "IQR": 8.0,
+        "Lower Fence": 6.0,
+        "Upper Fence": 38.0,
+        "Below": 0,
+        "Above": 142,
+        "Flagged": 142,
+        "Flagged %": 0.5729271737
+      },
+      {
+        "Variable": "Temperature Back",
+        "Unit": "\u00b0C",
+        "Q1": 18.0,
+        "Q3": 26.0,
+        "IQR": 8.0,
+        "Lower Fence": 6.0,
+        "Upper Fence": 38.0,
+        "Below": 0,
+        "Above": 28,
+        "Flagged": 28,
+        "Flagged %": 0.1129715554
+      },
+      {
+        "Variable": "Humidity Front",
+        "Unit": "%",
+        "Q1": 58.0,
+        "Q3": 98.0,
+        "IQR": 40.0,
+        "Lower Fence": -2.0,
+        "Upper Fence": 158.0,
+        "Below": 0,
+        "Above": 0,
+        "Flagged": 0,
+        "Flagged %": 0.0
+      },
+      {
+        "Variable": "Humidity Middle",
+        "Unit": "%",
+        "Q1": 50.0,
+        "Q3": 94.0,
+        "IQR": 44.0,
+        "Lower Fence": -16.0,
+        "Upper Fence": 160.0,
+        "Below": 0,
+        "Above": 0,
+        "Flagged": 0,
+        "Flagged %": 0.0
+      },
+      {
+        "Variable": "Humidity Back",
+        "Unit": "%",
+        "Q1": 58.0,
+        "Q3": 99.0,
+        "IQR": 41.0,
+        "Lower Fence": -3.5,
+        "Upper Fence": 160.5,
+        "Below": 0,
+        "Above": 0,
+        "Flagged": 0,
+        "Flagged %": 0.0
+      }
+    ],
+    "correlation_pearson": [
+      {
+        "Variable": "Temperature Front",
+        "Temperature Front": 1.0,
+        "Temperature Middle": 0.9355218973,
+        "Temperature Back": 0.9642905953,
+        "Humidity Front": -0.8456767117,
+        "Humidity Middle": -0.7028642371,
+        "Humidity Back": -0.8005474825
+      },
+      {
+        "Variable": "Temperature Middle",
+        "Temperature Front": 0.9355218973,
+        "Temperature Middle": 1.0,
+        "Temperature Back": 0.9604603266,
+        "Humidity Front": -0.8546643652,
+        "Humidity Middle": -0.7696500238,
+        "Humidity Back": -0.8340442
+      },
+      {
+        "Variable": "Temperature Back",
+        "Temperature Front": 0.9642905953,
+        "Temperature Middle": 0.9604603266,
+        "Temperature Back": 1.0,
+        "Humidity Front": -0.8340168239,
+        "Humidity Middle": -0.7101108256,
+        "Humidity Back": -0.8067684683
+      },
+      {
+        "Variable": "Humidity Front",
+        "Temperature Front": -0.8456767117,
+        "Temperature Middle": -0.8546643652,
+        "Temperature Back": -0.8340168239,
+        "Humidity Front": 1.0,
+        "Humidity Middle": 0.8103285217,
+        "Humidity Back": 0.9337029466
+      },
+      {
+        "Variable": "Humidity Middle",
+        "Temperature Front": -0.7028642371,
+        "Temperature Middle": -0.7696500238,
+        "Temperature Back": -0.7101108256,
+        "Humidity Front": 0.8103285217,
+        "Humidity Middle": 1.0,
+        "Humidity Back": 0.8271712764
+      },
+      {
+        "Variable": "Humidity Back",
+        "Temperature Front": -0.8005474825,
+        "Temperature Middle": -0.8340442,
+        "Temperature Back": -0.8067684683,
+        "Humidity Front": 0.9337029466,
+        "Humidity Middle": 0.8271712764,
+        "Humidity Back": 1.0
+      }
+    ],
+    "correlation_spearman": [
+      {
+        "Variable": "Temperature Front",
+        "Temperature Front": 1.0,
+        "Temperature Middle": 0.9155651335,
+        "Temperature Back": 0.9579024556,
+        "Humidity Front": -0.7906730534,
+        "Humidity Middle": -0.6476860715,
+        "Humidity Back": -0.7577395073
+      },
+      {
+        "Variable": "Temperature Middle",
+        "Temperature Front": 0.9155651335,
+        "Temperature Middle": 1.0,
+        "Temperature Back": 0.9562162166,
+        "Humidity Front": -0.8204898329,
+        "Humidity Middle": -0.746714601,
+        "Humidity Back": -0.820471863
+      },
+      {
+        "Variable": "Temperature Back",
+        "Temperature Front": 0.9579024556,
+        "Temperature Middle": 0.9562162166,
+        "Temperature Back": 1.0,
+        "Humidity Front": -0.7984316315,
+        "Humidity Middle": -0.6696360602,
+        "Humidity Back": -0.782060536
+      },
+      {
+        "Variable": "Humidity Front",
+        "Temperature Front": -0.7906730534,
+        "Temperature Middle": -0.8204898329,
+        "Temperature Back": -0.7984316315,
+        "Humidity Front": 1.0,
+        "Humidity Middle": 0.7549711576,
+        "Humidity Back": 0.8105912017
+      },
+      {
+        "Variable": "Humidity Middle",
+        "Temperature Front": -0.6476860715,
+        "Temperature Middle": -0.746714601,
+        "Temperature Back": -0.6696360602,
+        "Humidity Front": 0.7549711576,
+        "Humidity Middle": 1.0,
+        "Humidity Back": 0.8119198449
+      },
+      {
+        "Variable": "Humidity Back",
+        "Temperature Front": -0.7577395073,
+        "Temperature Middle": -0.820471863,
+        "Temperature Back": -0.782060536,
+        "Humidity Front": 0.8105912017,
+        "Humidity Middle": 0.8119198449,
+        "Humidity Back": 1.0
+      }
+    ],
+    "temperature_humidity_pairs": [
+      {
+        "Location": "Front",
+        "n": 24785,
+        "Pearson r": -0.8456767117,
+        "Spearman rho": -0.7906730534
+      },
+      {
+        "Location": "Middle",
+        "n": 24785,
+        "Pearson r": -0.7696500238,
+        "Spearman rho": -0.746714601
+      },
+      {
+        "Location": "Back",
+        "n": 24785,
+        "Pearson r": -0.8067684683,
+        "Spearman rho": -0.782060536
+      }
+    ],
+    "volatility_temporal": [
+      {
+        "Variable": "Temperature Front",
+        "Unit": "\u00b0C",
+        "Std Dev": 5.6853687331,
+        "Mean |change| per step": 0.2808484848,
+        "Rolling SD mean": 1.0419117188,
+        "Rolling SD max": 6.9099295537
+      },
+      {
+        "Variable": "Temperature Middle",
+        "Unit": "\u00b0C",
+        "Std Dev": 6.450806683,
+        "Mean |change| per step": 0.3636363636,
+        "Rolling SD mean": 1.3313269725,
+        "Rolling SD max": 6.9856996786
+      },
+      {
+        "Variable": "Temperature Back",
+        "Unit": "\u00b0C",
+        "Std Dev": 5.4091866214,
+        "Mean |change| per step": 0.3262626263,
+        "Rolling SD mean": 1.0876873519,
+        "Rolling SD max": 6.4896912064
+      },
+      {
+        "Variable": "Humidity Front",
+        "Unit": "%",
+        "Std Dev": 22.9274526098,
+        "Mean |change| per step": 0.8337373737,
+        "Rolling SD mean": 4.0026309089,
+        "Rolling SD max": 25.4273813858
+      },
+      {
+        "Variable": "Humidity Middle",
+        "Unit": "%",
+        "Std Dev": 24.4180835157,
+        "Mean |change| per step": 4.0555151515,
+        "Rolling SD mean": 6.2668397627,
+        "Rolling SD max": 33.625199226
+      },
+      {
+        "Variable": "Humidity Back",
+        "Unit": "%",
+        "Std Dev": 22.388463986,
+        "Mean |change| per step": 0.9513131313,
+        "Rolling SD mean": 4.0961062805,
+        "Rolling SD max": 38.6496197064
+      }
+    ],
+    "spatial_gradients": [
+      {
+        "Difference": "Temperature Front - Middle",
+        "Unit": "\u00b0C",
+        "Mean": 0.9132943312,
+        "Median": 0.0,
+        "Std Dev": 2.305513341,
+        "n": 24785
+      },
+      {
+        "Difference": "Temperature Middle - Back",
+        "Unit": "\u00b0C",
+        "Mean": 0.2508775469,
+        "Median": 1.0,
+        "Std Dev": 1.9606980406,
+        "n": 24785
+      },
+      {
+        "Difference": "Temperature Front - Back",
+        "Unit": "\u00b0C",
+        "Mean": 1.1641718782,
+        "Median": 1.0,
+        "Std Dev": 1.507526103,
+        "n": 24785
+      },
+      {
+        "Difference": "Humidity Front - Middle",
+        "Unit": "%",
+        "Mean": 8.2731894291,
+        "Median": 4.0,
+        "Std Dev": 14.6490624423,
+        "n": 24785
+      },
+      {
+        "Difference": "Humidity Middle - Back",
+        "Unit": "%",
+        "Mean": -8.0766996167,
+        "Median": -5.0,
+        "Std Dev": 13.8954862517,
+        "n": 24785
+      },
+      {
+        "Difference": "Humidity Front - Back",
+        "Unit": "%",
+        "Mean": 0.1964898124,
+        "Median": 0.0,
+        "Std Dev": 8.2675539879,
+        "n": 24785
+      }
+    ],
+    "group_sizes": [
+      {
+        "Group": "F (off)",
+        "n": 17023,
+        "Share %": 68.6826709703
+      },
+      {
+        "Group": "T (on)",
+        "n": 7762,
+        "Share %": 31.3173290297
+      }
+    ],
+    "group_comparison": [
+      {
+        "Group": "F (off)",
+        "Variable": "Temperature Front",
+        "Unit": "\u00b0C",
+        "n": 17023,
+        "Mean": 20.145215297,
+        "Median": 20.0,
+        "Std Dev": 3.0627808779
+      },
+      {
+        "Group": "F (off)",
+        "Variable": "Temperature Middle",
+        "Unit": "\u00b0C",
+        "n": 17023,
+        "Mean": 18.874992657,
+        "Median": 19.0,
+        "Std Dev": 4.0332886974
+      },
+      {
+        "Group": "F (off)",
+        "Variable": "Temperature Back",
+        "Unit": "\u00b0C",
+        "n": 17023,
+        "Mean": 19.2127122129,
+        "Median": 19.0,
+        "Std Dev": 3.3808570511
+      },
+      {
+        "Group": "F (off)",
+        "Variable": "Humidity Front",
+        "Unit": "%",
+        "n": 17023,
+        "Mean": 92.5198848617,
+        "Median": 98.0,
+        "Std Dev": 11.4435802638
+      },
+      {
+        "Group": "F (off)",
+        "Variable": "Humidity Middle",
+        "Unit": "%",
+        "n": 17023,
+        "Mean": 82.8489690419,
+        "Median": 91.0,
+        "Std Dev": 18.2291525655
+      },
+      {
+        "Group": "F (off)",
+        "Variable": "Humidity Back",
+        "Unit": "%",
+        "n": 17023,
+        "Mean": 91.3843035893,
+        "Median": 98.0,
+        "Std Dev": 13.4484133546
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Temperature Front",
+        "Unit": "\u00b0C",
+        "n": 7762,
+        "Mean": 29.6932491626,
+        "Median": 29.0,
+        "Std Dev": 4.4749100296
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Temperature Middle",
+        "Unit": "\u00b0C",
+        "n": 7762,
+        "Mean": 29.5627415615,
+        "Median": 29.0,
+        "Std Dev": 4.3293115379
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Temperature Back",
+        "Unit": "\u00b0C",
+        "n": 7762,
+        "Mean": 28.0209997423,
+        "Median": 28.0,
+        "Std Dev": 3.8822970007
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Humidity Front",
+        "Unit": "%",
+        "n": 7762,
+        "Mean": 50.2454264365,
+        "Median": 48.0,
+        "Std Dev": 12.800076618
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Humidity Middle",
+        "Unit": "%",
+        "n": 7762,
+        "Mean": 45.0376191703,
+        "Median": 45.0,
+        "Std Dev": 13.8972197513
+      },
+      {
+        "Group": "T (on)",
+        "Variable": "Humidity Back",
+        "Unit": "%",
+        "n": 7762,
+        "Mean": 52.1084771966,
+        "Median": 51.0,
+        "Std Dev": 12.015316119
+      }
+    ]
+  },
+  "preview": [
+    {
+      "Date": "2001/02/23",
+      "Time": "00:00:12",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 35,
+      "Temperature Back": 19,
+      "Humidity Back": 95,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:00:12"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:05:12",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 43,
+      "Temperature Back": 19,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:05:12"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:10:20",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 71,
+      "Temperature Back": 19,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:10:20"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:15:21",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 66,
+      "Temperature Back": 19,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:15:21"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:20:20",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 54,
+      "Temperature Back": 19,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:20:20"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:25:21",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 87,
+      "Temperature Back": 19,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:25:21"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:30:21",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 66,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:30:21"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:40:22",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 36,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:40:22"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:45:23",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 44,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:45:23"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:50:25",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 53,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:50:25"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "00:55:27",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 88,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 00:55:27"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:00:27",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 53,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:00:27"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:05:28",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 44,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:05:28"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:10:28",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 53,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:10:28"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:15:32",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 88,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:15:32"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:20:33",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 88,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:20:33"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:25:34",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 71,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:25:34"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:30:35",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 70,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:30:35"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:35:35",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 44,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:35:35"
+    },
+    {
+      "Date": "2001/02/23",
+      "Time": "01:40:35",
+      "Temperature Front": 20,
+      "Humidity Front": 99,
+      "Temperature Middle": 20,
+      "Humidity Middle": 53,
+      "Temperature Back": 18,
+      "Humidity Back": 96,
+      "Fan/Wet Wall State": "F (off)",
+      "Timestamp": "2023-02-01 01:40:35"
+    }
+  ],
+  "volatility": {
+    "max_gap_minutes": 15,
+    "windows_total": 24756,
+    "windows_used": 24264
+  },
+  "animations": {
+    "rolling_volatility": {
+      "frames": 60,
+      "window": 30
+    },
+    "cumulative_scatter": {
+      "frames": 60,
+      "groups": [
+        "F (off)",
+        "T (on)"
+      ]
+    }
+  },
+  "files": {
+    "static": [
+      "correlation_heatmap.png",
+      "temperature_distribution.png",
+      "variability_boxplots.png"
+    ],
+    "animations": [
+      "cumulative_scatter.html",
+      "rolling_volatility.html"
+    ]
+  },
+  "interpretations": {
+    "statistics": "Across 24,785 cleaned observations, temperature varies most at the Middle sensor (SD = 6.45 \u00b0C) and least at the Back sensor (SD = 5.41 \u00b0C). Relative humidity varies most at the Middle sensor (SD = 24.42 %) and least at the Back sensor (SD = 22.39 %). Standard deviation and variance are sample statistics (ddof = 1); variance is in squared units.",
+    "distribution": "Skewness ranges from -0.73 to 0.79 (adjusted Fisher-Pearson). Values near 0 indicate a roughly symmetric distribution. The largest mean-median difference is 13.72 (in that variable's own units); where the difference is small, the mean and median describe the typical value alike.",
+    "outliers": "The 1.5 x IQR rule flagged 714 readings across the six variables (most at Temperature Front: 544, 2.2%). These are statistical flags only. They may reflect real operating events, sensor problems or valid variation, so they were kept in the analysis.",
+    "correlation": "Temperature and humidity at the Front sensor show a strong negative linear association (Pearson r = -0.85, Spearman rho = -0.79, n = 24,785). This describes association, not causation. Consecutive readings are not independent, so the coefficients describe this sample rather than supporting a significance test.",
+    "groups": "Groups compared: F (off) (n=17,023), T (on) (n=7,762). At the Middle sensor, temperature varies most when the state is T (on) (SD = 4.33 \u00b0C) and least when it is F (off) (SD = 4.03 \u00b0C). States are not assigned at random, so differences may also reflect when each state was used.",
+    "animation_rolling": "Each frame adds more of the sequence. The lines show the standard deviation of the previous 30 observations at each sensor location (temperature in \u00b0C, humidity in %); higher lines mean less stable conditions. Frame variable: date and time of the latest reading (chronological order). Axis scales are fixed; gaps in the record are left blank.",
+    "animation_scatter": "Each frame adds more observations from the Middle sensor, plotted as humidity against temperature and coloured by the fan / wet-wall state. Frame variable: cumulative number of readings, in chronological order, with the date of the latest reading shown in the title. Axis scales are fixed so the cloud grows in place."
+  }
+}

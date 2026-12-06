@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import backdrop %}
+{% block title %}Signed out{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block main %}
+<div class="auth-stage">
+  {{ backdrop() }}
+  <section class="auth-card signout-card" aria-labelledby="t">
+    <img class="auth-logo" src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP logo" onerror="this.style.display='none'">
+    <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 67 L72 36"/></svg>
+    <svg class="flatline" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23 L60 23 L80 4 L100 42 L118 23 L400 23"/></svg>
+    <h1 id="t">You have been signed out</h1>
+    <p class="sub">Your session has ended. The research dashboard needs a new sign-in to open again.</p>
+    <a class="btn" href="{{ url_for('login') }}">Sign in again</a>
+    <p class="alt"><a href="{{ url_for('home') }}">Back to home</a></p>
+  </section>
+</div>
+{% endblock %}

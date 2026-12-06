@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import table %}
+{% block title %}Dataset and cleaning{% endblock %}
+{% block content %}
+<h1>Dataset and Analysis View</h1>
+<p class="muted">Everything here is read from the last pipeline run, so each number can be traced to the source file and the filter.</p>
+
+<form method="post" action="{{ url_for('run_analysis') }}" data-busy class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="dataset">
+  <div><strong>Regenerate from the source file</strong><div class="muted small">Re-runs all eight stages and rewrites the graphs, animations and tables.</div></div>
+  <button type="submit" class="btn">Run analysis</button>
+</form>
+<div id="busy-overlay" class="overlay" role="alert"><div class="spinner"></div><strong>Running the pipeline&hellip;</strong></div>
+
+<section class="section" style="margin-top:24px">
+  <h2>Dataset</h2>
+  <div class="card"><ul class="clean" style="margin:0">
+    <li><strong>Name:</strong> {{ project.dataset_name }}</li>
+    <li><strong>URL:</strong> {{ project.dataset_url }}</li>
+    <li><strong>Provider:</strong> {{ project.dataset_provider }}</li>
+    <li><strong>License:</strong> {{ project.dataset_license }}</li>
+    <li><strong>Variables:</strong> temperature ({{ project.temp_unit }}) and relative humidity ({{ project.humidity_unit }}) at Front, Middle and Back sensors; fan / wet-wall state; date and time.</li>
+  </ul></div>
+</section>
+
+{% if not results %}
+<div class="card empty section"><h2 style="border:0">No pipeline results yet</h2><p class="muted">Press <strong>Run analysis</strong> above.</p></div>
+{% else %}
+{% set m = results.meta %}{% set c = results.cleaning %}{% set s = results.standardize %}{% set f = results.filter %}
+
+<section class="section">
+  <h2>Source file</h2>
+  <div class="card"><ul class="clean" style="margin:0">
+    <li><strong>File:</strong> {{ m.source_file }} &middot; {{ m.source_rows|num(0) }} rows</li>
+    <li><strong>SHA-256:</strong> <code style="word-break:break-all">{{ m.source_sha256 }}</code></li>
+    <li><strong>Last run:</strong> {{ m.run_at.replace('T',' ') }} &middot; Python {{ m.python }}, NumPy {{ m.numpy }}, pandas {{ m.pandas }}, Matplotlib {{ m.matplotlib }}</li>
+  </ul></div>
+</section>
+
+<section class="section">
+  <h2>Approved unique filter</h2>
+  <div class="card">
+    <p><strong>{{ f.label }}</strong></p>
+    <ul class="clean"><li>Conditions applied: {{ f.conditions_applied|join('; ') }}</li><li>Applied at: {{ f.stage }}</li>
+      <li>Rows before filter: {{ f.rows_before|num(0) }} &rarr; retained subset: <strong>{{ f.rows_after|num(0) }}</strong></li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Cleaning summary</h2>
+  <div class="result"><div>
+    <div class="tablewrap"><table class="data"><caption>Table 6. Row count after each cleaning step</caption>
+      <thead><tr><th>Step</th><th>Rows</th><th>Removed</th></tr></thead><tbody>
+      {% set prev = namespace(n=none) %}
+      {% for step in c.row_flow %}
+        <tr><td>{{ step.stage }}</td><td>{{ step.rows|num(0) }}</td><td>{% if prev.n is not none %}{{ (prev.n - step.rows)|num(0) }}{% else %}-{% endif %}</td></tr>
+        {% set prev.n = step.rows %}
+      {% endfor %}</tbody></table></div>
+    <div style="height:14px"></div>
+    <div class="tablewrap"><table class="data"><caption>Table 7. Problems found per column</caption>
+      <thead><tr><th>Column</th><th>Conversion failures</th><th>Missing</th><th>Impossible values</th><th>Zero readings (found)</th></tr></thead><tbody>
+      {% for col, miss in c.missing_values_by_column.items() %}
+        <tr><td>{{ col }}</td>
+          <td>{{ s.numeric_conversion_failures.get(col, 0)|num(0) }}</td><td>{{ miss|num(0) }}</td>
+          <td>{{ c.out_of_range_values_by_column.get(col, 0)|num(0) }}</td><td>{{ c.zero_readings_by_column.get(col, 0)|num(0) }}</td></tr>
+      {% endfor %}</tbody></table></div>
+  </div><div class="interpret"><strong>Cleaning rules</strong><ul class="clean" style="margin:0">{% for r in c.rules %}<li>{{ r }}</li>{% endfor %}</ul></div></div>
+  <div class="card">
+    <h3>Dates</h3>
+    <p class="small">{{ s.time_axis_note }}</p>
+    {% if s.date_decoded %}<ul class="clean small">
+      <li>Period: <strong>{{ s.period_start }}</strong> to <strong>{{ s.period_end }}</strong> ({{ s.span_days|num(0) }} days)</li>
+      <li>Median step between rows: {{ s.median_step_seconds|num(0) }} s &middot; steps of 4 to 6 min: {{ s.steps_5min_pct|num(1) }}%</li>
+      <li>Gaps over 15 min: {{ s.gaps_over_15min|num(0) }} (largest {{ s.largest_gap_hours|num(1) }} h)</li>
+    </ul>{% endif %}
+    <p class="small">Raw "years" found in the Date column (these are really day numbers): {% for y, n in s.raw_year_counts.items() %}{{ y }} ({{ n|num(0) }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Comparison groups</h2>
+  <div class="result"><div>
+    {{ table(results.tables.group_sizes, [('Group','Fan / wet-wall state'),('n','n',0),('Share %','Share %')], 'Table 8. Groups retained after cleaning') }}
+  </div><div class="interpret"><strong>Why these groups</strong>The dataset records the fan / wet-wall state with every reading. The cooling system is switched by a temperature setpoint, so the two groups mostly separate hotter from cooler conditions. The comparison is descriptive, not an experiment.</div></div>
+</section>
+
+<section class="section">
+  <h2>Cleaned data preview (first 20 rows)</h2>
+  <div class="tablewrap"><table class="data">
+    <thead><tr>{% for k in results.preview[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in results.preview %}<tr>{% for k, v in row.items() %}<td>{{ v|num(2) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px"><a href="{{ url_for('download_cleaned') }}">Download the full cleaned dataset (CSV)</a> &middot;
+    <a href="{{ url_for('research_output', folder='tables', filename='cleaning_summary.json', download=1) }}">Download cleaning summary (JSON)</a></p>
+</section>
+{% endif %}
+{% endblock %}

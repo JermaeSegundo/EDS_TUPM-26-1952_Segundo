@@ -1,0 +1,7 @@
+Variable,Q1,Q3,IQR,Lower Bound,Upper Bound,Outlier Count
+Temperature Front,18.0,26.0,8.0,6.0,38.0,659
+Temperature Middle,16.0,26.0,10.0,1.0,41.0,235
+Temperature Back,16.0,25.0,9.0,2.5,38.5,258
+Humidity Front,52.0,98.0,46.0,-17.0,167.0,0
+Humidity Middle,51.0,94.0,43.0,-13.5,158.5,0
+Humidity Back,58.0,99.0,41.0,-3.5,160.5,0

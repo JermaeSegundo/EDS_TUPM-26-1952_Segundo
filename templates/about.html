@@ -1,6 +1,25 @@
 {% extends 'base.html' %}
 {% block title %}About{% endblock %}
 {% block content %}
-<h2>About This App</h2>
-<p>This Flask app demonstrates user login, database integration, and template rendering.</p>
+<h1>About</h1>
+<p class="muted">{{ project.topic_id }} &mdash; {{ project.topic_name }} ({{ project.pillar }})</p>
+
+<section class="section"><h2>Purpose and dataset</h2>
+  <div class="card"><p>{{ project.problem }}</p>
+  <p class="small muted" style="margin:0">Dataset: {{ project.dataset_name }} &middot; {{ project.dataset_provider }} &middot; {{ project.dataset_url }} &middot; License: {{ project.dataset_license }}</p></div></section>
+
+<section class="section"><h2>Scope of the application</h2>
+  <div class="card"><ul class="clean" style="margin:0">
+    <li>Measures how much temperature and relative humidity vary at the front, middle and back sensors of a tunnel greenhouse.</li>
+    <li>Compares the variability between the fan / wet-wall states (F = off, T = on).</li>
+    <li>Presents descriptive statistics, outlier flags, correlations, three static graphs and two playable animations.</li>
+    <li>The analysis is descriptive. No predictive model is trained.</li>
+  </ul></div></section>
+
+<section class="section"><h2>Application features</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Retained from Activity 10</h3><p class="small">Flask structure, Jinja templates and shared layout, SQLAlchemy user model, Flask-WTF forms, Flask-Login sessions, password hashing, protected-page pattern.</p></div>
+    <div class="card"><h3>New for the project</h3><p class="small">Animated Sign In / Sign Up / Sign Out pages, research pipeline module, dashboard with a Run Analysis action, dataset view, protected output routes, readable error handling.</p></div>
+    <div class="card"><h3>Security</h3><p class="small">Hashed passwords, CSRF tokens on every form, POST-only sign-out, secret key kept outside the code, no-store caching of protected pages.</p></div>
+  </div></section>
 {% endblock %}

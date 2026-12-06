@@ -1,0 +1,5 @@
+,Temperature Front,Temperature Front,Temperature Front,Temperature Front,Temperature Middle,Temperature Middle,Temperature Middle,Temperature Middle,Temperature Back,Temperature Back,Temperature Back,Temperature Back,Humidity Front,Humidity Front,Humidity Front,Humidity Front,Humidity Middle,Humidity Middle,Humidity Middle,Humidity Middle,Humidity Back,Humidity Back,Humidity Back,Humidity Back
+,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std
+Fan/Wet Wall State,,,,,,,,,,,,,,,,,,,,,,,,
+F,32538,18.967146106091338,19.0,4.128695724158536,32538,17.98162148872088,18.0,4.590596700821151,32538,18.240088511893784,18.0,3.940464322344549,32538,86.59130862376298,98.0,24.15752441506939,32538,82.71900547052677,90.0,18.37659965923279,32538,90.01315385088205,98.0,15.538059884700576
+T,13294,29.925831202046037,30.0,4.5271140776497285,13294,29.673762599669022,29.0,4.359512508443332,13294,28.250413720475404,28.0,4.036053689649337,13294,49.202271701519486,47.0,12.461115601974978,13294,45.89845042876485,45.0,13.17811054223017,13294,51.381149390702575,50.0,11.788462854359592

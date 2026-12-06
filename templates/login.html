@@ -1,10 +1,24 @@
 {% extends 'base.html' %}
-{% block content %}
-<h2>Login</h2>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    {{ form.email.label }} {{ form.email() }}<br>
-    {{ form.password.label }} {{ form.password() }}<br>
-    {{ form.submit() }}
-</form>
+{% from '_macros.html' import field, backdrop %}
+{% block title %}Sign in{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block main %}
+<div class="auth-stage">
+  {{ backdrop() }}
+  <div style="position:absolute;top:84px;width:min(440px,92vw)">{% include '_flash.html' %}</div>
+  <section class="auth-card" aria-labelledby="t">
+    <div class="stagger">
+      <img class="auth-logo" src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP logo" onerror="this.style.display='none'">
+      <div><span class="chip">{{ project.topic_id }} &middot; {{ project.topic_name }}</span></div>
+      <div><h1 id="t">Welcome back</h1><p class="sub">Sign in to open the greenhouse research dashboard.</p></div>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ field(form.email, 'email') }}
+        {{ field(form.password, 'current-password') }}
+        <button type="submit" class="btn">{{ form.submit.label.text }}</button>
+      </form>
+      <p class="alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </section>
+</div>
 {% endblock %}

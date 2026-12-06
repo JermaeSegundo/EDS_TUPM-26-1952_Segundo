@@ -1,0 +1,23 @@
+{
+    "original_rows": 45832,
+    "duplicate_rows_removed": 0,
+    "missing_values_before_cleaning": 0,
+    "rows_removed_for_missing_values": 0,
+    "zero_measurements_flagged": {
+        "Temperature Front": 275,
+        "Temperature Middle": 144,
+        "Temperature Back": 172,
+        "Humidity Front": 1308,
+        "Humidity Middle": 234,
+        "Humidity Back": 172
+    },
+    "invalid_measurements_flagged": {
+        "Temperature Front": 0,
+        "Temperature Middle": 0,
+        "Temperature Back": 0,
+        "Humidity Front": 0,
+        "Humidity Middle": 0,
+        "Humidity Back": 0
+    },
+    "final_rows": 45832
+}

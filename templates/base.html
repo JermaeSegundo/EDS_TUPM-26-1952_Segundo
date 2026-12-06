@@ -1,37 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>{% block title %}Activity 10 Flask Web App{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ project.topic_name }}{% endblock %} | {{ project.topic_id }} roclimate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-    <header>
-        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
-        <h1>Activity 10 Flask Web App</h1>
-    </header>
-    <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('about') }}">About</a>
-        <a href="{{ url_for('contact') }}">Contact</a>
+<body class="{% block body_class %}app{% endblock %}">
+  {% block masthead %}{% endblock %}
+  <header class="topbar">
+    <div class="inner">
+      <div></div>
+           <nav class="nav" aria-label="Main">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
         {% if current_user.is_authenticated %}
-            <a href="{{ url_for('students') }}">Students</a>
-            <a href="{{ url_for('profile') }}">Profile</a>
-            <a href="{{ url_for('logout') }}">Logout</a>
+          <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+          <a href="{{ url_for('dataset') }}" {% if request.endpoint == 'dataset' %}class="active"{% endif %}>Dataset</a>
+          <a href="{{ url_for('methodology') }}" {% if request.endpoint == 'methodology' %}class="active"{% endif %}>Methodology</a>
+          <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="linklike" type="submit">Sign out ({{ current_user.email }})</button>
+          </form>
         {% else %}
-            <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
+          <a href="{{ url_for('methodology') }}" {% if request.endpoint == 'methodology' %}class="active"{% endif %}>Methodology</a>
+          <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+          <a href="{{ url_for('login') }}" {% if request.endpoint == 'login' %}class="active"{% endif %}>Sign in</a>
+          <a class="cta" href="{{ url_for('register') }}">Register</a>
         {% endif %}
-    </nav>
-    <main>
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for msg in messages %}
-                    <p>{{ msg }}</p>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        {% block content %}{% endblock %}
-    </main>
+      </nav>
+    </div>
+  </header>
+  {% block main %}
+  <main class="container">
+    {% include '_flash.html' %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site">{{ project.student }} &middot; {{ project.student_number }} &middot; Computer Programming 1 Final Project &middot; Built on Laboratory Activity 10</footer>
+  {% endblock %}
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </body>
 </html>

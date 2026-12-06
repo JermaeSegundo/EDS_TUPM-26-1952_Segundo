@@ -1,25 +1,23 @@
-from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
+from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
 
+
 class User(UserMixin, db.Model):
+    """Account record (continued from Laboratory Activity 10).
+
+    The columns are unchanged from Activity 10 so an existing instance/app.db
+    keeps working. Passwords are stored only as salted hashes.
+    """
     __tablename__ = 'users'
+
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(150), unique=True, nullable=False)
     password = db.Column(db.String(256), nullable=False)
-    role = db.Column(db.String(20), nullable=False, default='viewer')  # 'admin' or 'viewer'
+    role = db.Column(db.String(20), nullable=False, default='viewer')
     display_name = db.Column(db.String(100))
     image_filename = db.Column(db.String(255))
 
     def __repr__(self):
-        return f'<User {self.email} ({self.role})>'
-
-class Student(db.Model):
-    __tablename__ = 'students'
-    id = db.Column(db.Integer, primary_key=True)
-    full_name = db.Column(db.String(150), nullable=False)
-    email = db.Column(db.String(150), unique=True, nullable=False)
-
-    def __repr__(self):
-        return f'<Student {self.full_name}>'
+        return f'<User {self.email}>'

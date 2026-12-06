@@ -1,0 +1,35 @@
+{% macro field(f, autocomplete='off') %}
+<div class="field {% if f.errors %}has-error{% endif %}">
+  {{ f.label }}
+  <div class="input-wrap">
+    {{ f(class_='input', autocomplete=autocomplete) }}
+    {% if f.type == 'PasswordField' %}<button type="button" class="reveal" data-reveal="{{ f.id }}">Show</button>{% endif %}
+  </div>
+  {% for e in f.errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{# rows: list of dicts; cols: list of (key, label[, digits]) #}
+{% macro table(rows, cols, caption=None) %}
+<div class="tablewrap">
+<table class="data">
+  {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+  <thead><tr>{% for c in cols %}<th>{{ c[1] }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>{% for c in cols %}<td>{{ r[c[0]]|num(c[2] if c|length > 2 else 2) }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro backdrop() %}
+<div class="mist a"></div><div class="mist b"></div><div class="mist c"></div>
+<div class="drops" aria-hidden="true">{% for i in range(12) %}<span></span>{% endfor %}</div>
+<svg class="trace" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <path class="t" d="M0 170 C80 90 140 90 220 150 S360 240 450 150 S600 60 700 140 S860 230 950 130 S1110 80 1200 150"/>
+  <path class="h" d="M0 210 C90 250 160 250 240 200 S380 120 470 200 S620 270 720 200 S880 130 980 210 S1120 260 1200 200"/>
+  <path class="m" d="M0 130 C100 150 170 190 260 160 S400 90 490 130 S640 190 740 120 S900 90 1000 150 S1130 190 1200 120"/>
+</svg>
+{% endmacro %}
