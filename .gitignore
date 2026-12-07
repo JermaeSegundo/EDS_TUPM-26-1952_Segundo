@@ -1,8 +1,11 @@
 venv/
-.venv/
-__pycache__/
-*.pyc
 instance/
 .env
+__pycache__/
+*.zip
+_backup*/
 .ipynb_checkpoints/
 .vscode/
+_backup*/
+*.zip
+*.pdf
